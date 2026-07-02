@@ -1,0 +1,561 @@
+/* Real Madrid Aesthetic Theme: White, Premium Gold (#D4AF37), Deep Dark Accent */
+:root {
+    --rm-white: #FFFFFF;
+    --rm-gold: #D4AF37;
+    --rm-gold-bright: #FFD700;
+    --rm-dark: #0F1115;
+    --pitch-green: #1d7411;
+    --pitch-line: rgba(255, 255, 255, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--rm-dark);
+    font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--rm-white);
+}
+
+/* Master Screens Control */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Generic Professional Button style */
+.btn {
+    background: linear-gradient(135deg, var(--rm-white) 0%, #E0E0E0 100%);
+    color: #000;
+    border: 3px solid var(--rm-gold);
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background: var(--rm-gold);
+    color: #fff;
+    border-color: var(--rm-white);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- 1. INTRO SCREEN --- */
+#intro-screen {
+    background: radial-gradient(circle at center, #1a1d24 0%, #050608 100%);
+}
+
+.floodlight-fixtures {
+    position: absolute;
+    top: 5%;
+    width: 80%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.light-fixture {
+    width: 40px;
+    height: 25px;
+    background: #333;
+    border-radius: 4px;
+    position: relative;
+    box-shadow: inset 0 0 5px #000;
+}
+
+.light-fixture::after {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: -30px;
+    width: 100px;
+    height: 300px;
+    background: radial-gradient(ellipse at top, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+    clip-path: polygon(30px 0, 70px 0, 100% 100%, 0 100%);
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.light-fixture.on::after {
+    opacity: 1;
+}
+
+.title-cup {
+    font-size: 3rem;
+    color: var(--rm-white);
+    text-shadow: 0 0 15px var(--rm-gold);
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.commentary {
+    font-size: 1.5rem;
+    color: var(--rm-gold);
+    min-height: 60px;
+    text-align: center;
+    max-width: 80%;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+/* --- 2. GAME SCREEN & SCOREBOARD --- */
+.scoreboard {
+    width: 100%;
+    max-width: 600px;
+    background: rgba(15, 17, 21, 0.9);
+    border-bottom: 3px solid var(--rm-gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    font-weight: bold;
+    z-index: 10;
+    position: relative;
+}
+
+.team {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.team-name {
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+}
+
+.score {
+    background: #000;
+    border: 1px solid var(--rm-gold);
+    padding: 5px 15px;
+    font-size: 1.5rem;
+    border-radius: 4px;
+    color: var(--rm-white);
+}
+
+.match-time {
+    background: #222;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 0.9rem;
+    color: #0f0;
+}
+
+/* Stadium layouts Grid styling */
+.stadium-container {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: #113c0b;
+}
+
+.stadium-stands {
+    height: 40px;
+    width: 100%;
+    overflow: hidden;
+    background: repeating-linear-gradient(90deg, #3a0d0d, #3a0d0d 10px, #260707 10px, #260707 20px);
+    position: relative;
+}
+
+.crowd-layer {
+    width: 100%;
+    height: 100%;
+    opacity: 0.7;
+    background-image: radial-gradient(circle, #fff 1px, transparent 1px), radial-gradient(circle, #ff0 1px, transparent 1px);
+    background-size: 4px 4px;
+    background-position: 0 0, 2px 2px;
+}
+
+.pitch-wrapper {
+    flex: 1;
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#gameCanvas {
+    background-color: var(--pitch-green);
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.6);
+    display: block;
+}
+
+/* Shooting Mechanics overlay */
+#shoot-prompt {
+    position: absolute;
+    top: 15%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.85);
+    border: 2px solid var(--rm-gold);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.shoot-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.power-meter-bg {
+    width: 200px;
+    height: 15px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #666;
+}
+
+#power-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(to right, #0f0, #ff0, #f00);
+}
+
+/* Mobile Controls Support */
+#mobile-controls {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 40px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.joystick-zone {
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50%;
+    position: relative;
+    pointer-events: auto;
+}
+
+#joystick-knob {
+    width: 40px;
+    height: 40px;
+    background: var(--rm-white);
+    border-radius: 50%;
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+#mobile-shoot-btn {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, var(--rm-gold-bright) 0%, var(--rm-gold) 100%);
+    border: 3px solid var(--rm-white);
+    border-radius: 50%;
+    color: #000;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* --- 3. GOAL CELEBRATION OVERLAY --- */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.celebration-wrap {
+    text-align: center;
+    z-index: 210;
+}
+
+.goal-text {
+    font-size: 3.5rem;
+    color: var(--rm-gold-bright);
+    text-shadow: 0 0 20px #ff0, 0 0 40px #f00;
+    animation: pulse-shake 0.2s infinite alternate;
+}
+
+.sub-goal-text {
+    font-size: 2rem;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+.chant-box {
+    margin-top: 20px;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--rm-white);
+}
+
+#effectsCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 205;
+}
+
+/* --- 4. TROPHY CEREMONY --- */
+#trophy-screen {
+    background: radial-gradient(circle at center, #222 0%, #000 100%);
+}
+
+.spotlight {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top, rgba(255,215,0,0.15) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+#trophy-container {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 50px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 2s cubic-bezier(0.1, 1, 0.1, 1);
+}
+
+#trophy-container.rise {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.trophy-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 20px rgba(255,215,0,0.6));
+    animation: slow-spin 6s linear infinite;
+}
+
+#trophy-container.open-box {
+    animation: explode-out 1s forwards;
+}
+
+/* --- 5. SURPRISE & GALLERY --- */
+#surprise-screen {
+    background: linear-gradient(135deg, #0f0c1b 0%, #05050a 100%);
+    padding: 20px;
+}
+
+.gallery-container {
+    width: 100%;
+    max-width: 500px;
+    height: 250px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.photo-frame {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 6px solid var(--rm-white);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    border-radius: 4px;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+    background: #333; /* Backup color if photos aren't present yet */
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-frame.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.letter-box {
+    width: 100%;
+    max-width: 600px;
+    height: 200px;
+    overflow-y: auto;
+    padding: 15px;
+    text-align: center;
+}
+
+.letter-line {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    color: rgba(255,255,255,0.9);
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fade-in-line 1s forwards;
+}
+
+/* --- 6. ENDING SCREEN --- */
+#ending-screen {
+    background: radial-gradient(circle at center, #1b0a1a 0%, #020105 100%);
+}
+
+.cake-container {
+    margin-bottom: 30px;
+}
+
+.cake {
+    width: 120px;
+    height: 100px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.top-layer {
+    width: 90px;
+    height: 40px;
+    background: #ff6b8b;
+    border-radius: 50% / 15px;
+    border-bottom: 8px solid #ff4771;
+    z-index: 2;
+}
+
+.bottom-layer {
+    width: 120px;
+    height: 50px;
+    background: #fff;
+    border-radius: 50% / 15px;
+    border-bottom: 12px solid #e0e0e0;
+    margin-top: -20px;
+    z-index: 1;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.candle {
+    width: 8px;
+    height: 30px;
+    background: repeating-linear-gradient(45deg, #fff, #fff 4px, #4287f5 4px, #4287f5 8px);
+    position: absolute;
+    top: -5px;
+    z-index: 3;
+}
+
+.flame {
+    width: 12px;
+    height: 18px;
+    background: #ff9d00;
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    top: -20px;
+    left: -2px;
+    animation: flicker 0.1s infinite alternate;
+    box-shadow: 0 0 10px #ff9d00;
+}
+
+.final-banner {
+    font-size: 2.5rem;
+    text-align: center;
+    color: var(--rm-gold-bright);
+    text-shadow: 0 0 15px rgba(255,215,0,0.8);
+    margin-bottom: 15px;
+    padding: 0 10px;
+}
+
+.final-sub {
+    font-size: 1.4rem;
+    text-align: center;
+    line-height: 1.5;
+    font-style: italic;
+    color: #ff4771;
+}
+
+#balloonsCanvas {
+    position: absolute;
+    top:0; left:0; width:100%; height:100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+@keyframes pulse-shake {
+    0% { transform: scale(1) rotate(-1deg); }
+    100% { transform: scale(1.05) rotate(1deg); }
+}
+
+@keyframes slow-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes explode-out {
+    100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes fade-in-line {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flicker {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); opacity: 0.9; }
+}
+
+/* Responsive Scaling for smaller displays */
+@media (max-width: 600px) {
+    .title-cup { font-size: 2rem; }
+    .commentary { font-size: 1.1rem; }
+    .goal-text { font-size: 2.2rem; }
+    .final-banner { font-size: 1.8rem; }
+}

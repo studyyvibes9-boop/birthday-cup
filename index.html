@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BIRTHDAY CUP 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Audio Elements -->
+    <audio id="crowd-ambient" loop src="sounds/crowd_ambient.mp3"></audio>
+    <audio id="crowd-cheer" src="sounds/crowd_cheer.mp3"></audio>
+    <audio id="crowd-oh" src="sounds/crowd_oh.mp3"></audio>
+    <audio id="romantic-bgm" loop src="sounds/romantic_bgm.mp3"></audio>
+
+    <!-- 1. INTRO SCREEN -->
+    <div id="intro-screen" class="screen active">
+        <div class="floodlight-fixtures">
+            <div class="light-fixture" id="light-1"></div>
+            <div class="light-fixture" id="light-2"></div>
+            <div class="light-fixture" id="light-3"></div>
+            <div class="light-fixture" id="light-4"></div>
+        </div>
+        <div class="intro-content" style="text-align: center; z-index: 10;">
+            <h1 class="title-cup">BIRTHDAY CUP 2026</h1>
+            <div id="commentary-box" class="commentary">Loading match data...</div>
+            
+            <!-- Instructions Box (Visible Immediately) -->
+            <div id="instructions-box" style="background: rgba(0,0,0,0.85); border: 2px solid #D4AF37; padding: 20px; border-radius: 8px; margin: 20px auto; max-width: 85%; box-shadow: 0 0 15px rgba(212,175,55,0.3);">
+                <h3 style="color: #D4AF37; margin: 0 0 10px 0; letter-spacing: 1px; font-family: sans-serif;">HOW TO PLAY</h3>
+                <p id="controls-text" style="font-size: 1rem; line-height: 1.5; color: #fff; margin: 0; text-align: left; font-family: sans-serif;"></p>
+            </div>
+
+            <button id="start-match-btn" class="btn" style="margin-top: 15px;">START MATCH</button>
+        </div>
+    </div>
+
+    <!-- 2. MAIN GAME SCREEN -->
+    <div id="game-screen" class="screen">
+        <div class="scoreboard">
+            <div class="team player-team">
+                <span class="team-name">CHIKU</span>
+                <span id="score-player" class="score">0</span>
+            </div>
+            <div class="match-time" id="timer">00:00</div>
+            <div class="team birthday-team">
+                <span id="score-opp" class="score">0</span>
+                <span class="team-name">BIRTHDAY</span>
+            </div>
+        </div>
+
+        <div class="stadium-container">
+            <div class="stadium-stands stands-top">
+                <div class="crowd-layer"></div>
+            </div>
+            
+            <div class="pitch-wrapper">
+                <canvas id="gameCanvas"></canvas>
+                
+                <div id="shoot-prompt" class="hidden">
+                    <p class="shoot-text">PRESS SPACE OR TAP TO SHOOT!</p>
+                    <div class="power-meter-bg">
+                        <div id="power-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stadium-stands stands-bottom">
+                <div class="crowd-layer"></div>
+            </div>
+        </div>
+
+        <div id="mobile-controls">
+            <div class="joystick-zone" id="joystick-container">
+                <div id="joystick-knob"></div>
+            </div>
+            <button id="mobile-shoot-btn" class="hidden">SHOOT</button>
+        </div>
+    </div>
+
+    <!-- 3. GOAL CELEBRATION OVERLAY -->
+    <div id="goal-overlay" class="overlay hidden">
+        <div class="celebration-wrap">
+            <h1 class="goal-text">GOOOOOOOOOOOOOOOOOAAAAAAALLLLLLLLLLLLLL!!!!</h1>
+            <h2 class="sub-goal-text">HURAAAAAAAHHHHHHHHHHH!!!!!</h2>
+            <div class="chant-box">
+                <p class="chant animate-chant">CHIKU!</p>
+            </div>
+        </div>
+        <canvas id="effectsCanvas"></canvas>
+    </div>
+
+    <!-- 4. TROPHY CEREMONY -->
+    <div id="trophy-screen" class="screen">
+        <div class="spotlight"></div>
+        <div class="ceremony-content">
+            <div id="trophy-container">
+                <svg class="trophy-svg" viewBox="0 0 100 100">
+                    <path class="gold-primary" d="M35,20 h30 v25 c0,15 -10,25 -15,25 c-5,0 -15,-10 -15,-25 Z"/>
+                    <path class="gold-dark" d="M45,70 h10 v15 h-10 Z"/>
+                    <path class="gold-base" d="M30,85 h40 v8 h-40 Z"/>
+                    <path class="gold-handle" d="M35,25 C20,25 20,40 35,45 M65,25 C80,25 80,40 65,45" fill="none" stroke="#FFD700" stroke-width="4"/>
+                </svg>
+            </div>
+            <button id="lift-trophy-btn" class="btn">LIFT THE TROPHY</button>
+        </div>
+    </div>
+
+    <!-- 5. SURPRISE LETTER SCREEN -->
+    <div id="surprise-screen" class="screen">
+        <div class="heart-graphic-container">
+            <div class="glowing-heart">❤️</div>
+        </div>
+        <div class="letter-box">
+            <div id="letter-text"></div>
+        </div>
+    </div>
+
+    <!-- 6. FINAL OUTRO -->
+    <div id="ending-screen" class="screen">
+        <div class="cake-container">
+            <div class="cake">
+                <div class="candle"><div class="flame"></div></div>
+                <div class="top-layer"></div>
+                <div class="bottom-layer"></div>
+            </div>
+        </div>
+        <h1 class="final-banner">HAPPY 18TH BIRTHDAY CHIKU ❤️</h1>
+        <p class="final-sub">Love Wins.<br>Forever.</p>
+        <canvas id="balloonsCanvas"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
